@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1"
+  />
+  <title>Sonic1 – Super DApp Creator</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 10% 0%, #a855f7 0, transparent 40%),
+        radial-gradient(circle at 90% 100%, #6366f1 0, transparent 45%),
+        #1f1632;
+      color: #111827;
+      padding: 24px 12px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    /* 顶部标题区域 */
+    .hero-header {
+      text-align: center;
+      color: #f9fafb;
+      margin-bottom: 18px;
+    }
+
+    .hero-logo {
+      font-family: "DM Serif Display", serif;
+      font-size: 32px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    /* 白色卡片主体 */
+    .card {
+      background: #f9fafb;
+      border-radius: 28px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.55);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: #111827;
+      margin-bottom: 18px;
+    }
+
+    .question {
+      font-family: "DM Serif Display", serif;
+      font-size: 22px;
+      line-height: 1.35;
+      color: #111827;
+      margin-bottom: 18px;
+    }
+
+    .question-sub {
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      padding: 12px 0;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .choice-yes {
+      background: #2563eb;
+      color: #f9fafb;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.4);
+    }
+
+    .choice-no {
+      background: #ef4444;
+      color: #f9fafb;
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.4);
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.active {
+      border-color: #111827;
+    }
+
+    .email-row {
+      display: flex;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      border: 2px solid #e5e7eb;
+      overflow: hidden;
+      background: #f3f4f6;
+    }
+
+    .email-input {
+      flex: 1;
+      border: none;
+      padding: 12px 12px;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+    }
+
+    .email-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .cta-btn {
+      border: none;
+      background: #6366f1;
+      color: #f9fafb;
+      font-weight: 700;
+      padding: 0 18px;
+      font-size: 14px;
+      cursor: pointer;
+      border-left: 2px solid #e5e7eb;
+      white-space: nowrap;
+      transition: background 0.12s ease, transform 0.12s ease,
+        box-shadow 0.12s ease;
+    }
+
+    .cta-btn:hover {
+      background: #4f46e5;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px rgba(79, 70, 229, 0.5);
+    }
+
+    .cta-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    .check-row input {
+      margin-top: 2px;
+    }
+
+    .check-row label {
+      flex: 1;
+    }
+
+    /* Sonic1 平台 & 代币说明 */
+    .section-title {
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .section-text {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    .token-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      background: #f3f4f6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono",
+        monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: #111827;
+    }
+
+    /* Zora 大按钮 */
+    .zora-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 11px 0;
+      border-radius: 999px;
+      border: none;
+      background: #111827;
+      color: #f9fafb;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.12s ease;
+    }
+
+    .zora-btn:hover {
+      transform: translateY(-1px);
+      background: #020617;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.7);
+    }
+
+    .footer-links {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #e5e7eb;
+      opacity: 0.9;
+    }
+
+    .footer-links a {
+      color: #f97316;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        border-radius: 22px;
+        padding: 20px 16px 18px;
+      }
+      .question {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <!-- 顶部 logo 标题 -->
+    <div class="hero-header">
+      <div class="hero-logo">Sonic1</div>
+      <div class="hero-sub">Super DApp Creator · Pre-launch access</div>
+    </div>
+
+    <!-- 中间白色卡片 -->
+    <div class="card">
+      <div class="card-bar"></div>
+
+      <div class="question">
+        你会成为 Sonic1 AI 超级 DApp 创作者的第一批用户吗？
+      </div>
+      <div class="question-sub">
+        让 AI 帮你一键生成、部署、运营 DApp，并从中赚取持续收益。
+      </div>
+
+      <div class="btn-row">
+        <button class="choice-btn choice-yes" id="btnYes">Yes</button>
+        <button class="choice-btn choice-no" id="btnNo">No</button>
+      </div>
+
+      <div class="email-row">
+        <input
+          id="email"
+          class="email-input"
+          type="email"
+          placeholder="输入你的邮箱，加入内测候补名单…"
+        />
+        <button id="ctaBtn" class="cta-btn">我想加入</button>
+      </div>
+
+      <div class="check-row">
+        <input id="chk1" type="checkbox" />
+        <label for="chk1">
+          我同意接收 Sonic1 上线通知和少量产品更新（可随时取消）。
+        </label>
+      </div>
+
+      <div class="check-row">
+        <input id="chk2" type="checkbox" />
+        <label for="chk2">
+          希望获得创作者优先权益（内测名额、未来激励等）。
+        </label>
+      </div>
+
+      <!-- 平台介绍 -->
+      <div class="section-title">关于 Sonic1 平台</div>
+      <div class="section-text">
+        Sonic1 是一个面向创作者的 Super DApp 平台：你可以用 AI 搭建策略、协议和交互界面，
+        一键部署到链上，并通过使用量、交易量等获得持续收益。我们的目标是让「写 DApp」这件事，
+        像发一条推文一样简单。
+      </div>
+
+      <!-- 代币地址 -->
+      <div class="section-title">Sonic1 代币地址</div>
+      <div class="token-box">
+        0x0ad828c8a5984409acc6b52deaa2445e0b5cceaf
+      </div>
+
+      <!-- Zora 按钮 -->
+      <button class="zora-btn" onclick="window.location.href='https://zora.co/@sonic1'">
+        🔗 打开 Sonic1 的 Zora 页面
+      </button>
+
+      <!-- 代币介绍 -->
+      <div class="section-title">代币简介</div>
+      <div class="section-text">
+        Sonic1 代币是在 <strong>Zora 上公平发射</strong>的，没有私募轮、没有预留白名单，所有人都在同一公开市场、同一规则下获得筹码。<br><br>
+        代币本质是 <strong>消费型代币</strong>：在 Sonic1 上调用 AI 能力、创建 / 部署 DApp、运行策略、解锁高级功能等，都需要实际消耗代币。<br><br>
+        平台产生的协议收入中，<strong>80% 将持续用于在二级市场回购并销毁代币</strong>，剩余部分用于基础运营与长期研发。Sonic1 被用得越多，代币被消耗与销毁的速度就越快。<br><br>
+        没有无限增发，只有持续消耗和回购销毁——
+        <strong>代币只会越来越少，总量只减不增</strong>。
+      </div>
+    </div>
+
+    <!-- 底部 Zora 文字链接（备份） -->
+    <div class="footer-links">
+      <div style="margin-bottom:4px;">在链上查看更多 Sonic1 实验：</div>
+      <a href=" ">zora.co/@sonic1</a >
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("btnYes");
+    const noBtn = document.getElementById("btnNo");
+    const ctaBtn = document.getElementById("ctaBtn");
+    const emailInput = document.getElementById("email");
+    const STORAGE_KEY = "sonic1_pre_register_v1";
+
+    // No 按钮点击阶段：0=No，1=确定吗，2=真的？？，3=我加入了 ✅
+    let noStage = 0;
+
+    // Yes：正常高亮 & 重置 No 状态
+    yesBtn.addEventListener("click", () => {
+      yesBtn.classList.add("active");
+      noBtn.classList.remove("active");
+      noStage = 0;
+      noBtn.textContent = "No";
+    });
+
+    // No：逐步被“劝加入”
+    noBtn.addEventListener("click", () => {
+      if (noStage === 0) {
+        noStage = 1;
+        noBtn.textContent = "确定吗？";
+        noBtn.classList.add("active");
+        yesBtn.classList.remove("active");
+      } else if (noStage === 1) {
+        noStage = 2;
+        noBtn.textContent = "真的？？";
+      } else if (noStage === 2) {
+        noStage = 3;
+        noBtn.textContent = "我加入了 ✅";
+        // 实际算 Yes
+        yesBtn.classList.add("active");
+        noBtn.classList.remove("active");
+        alert("嘴上说 No，身体很诚实，欢迎加入 Sonic1 😏");
+      } else {
+        alert("你已经加入 Sonic1 了～");
+      }
+    });
+
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          if (data.email) emailInput.value = data.email;
+        } catch (e) {}
+        ctaBtn.disabled = true;
+        ctaBtn.textContent = "已在候补名单 ✔";
+      }
+    }
+
+    ctaBtn.addEventListener("click", () => {
+      const email = emailInput.value.trim();
+      if (!email) {
+        alert("请先输入邮箱");
+        return;
+      }
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!re.test(email)) {
+        alert("邮箱格式好像不太对，再检查一下～");
+        return;
+      }
+
+      if (localStorage.getItem(STORAGE_KEY)) {
+        alert("你已经在 Sonic1 候补名单里啦。");
+        return;
+      }
+
+      const payload = {
+        email,
+        ts: new Date().toISOString(),
+        choice:
+          yesBtn.classList.contains("active") || noStage === 3
+            ? "join"
+            : "view_only",
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      ctaBtn.disabled = true;
+      ctaBtn.textContent = "已在候补名单 ✔";
+      alert("提交成功！你已经加入 Sonic1 候补名单，我们会在 MVP 上线时第一时间通知你。");
+    });
+
+    init();
+  </script>
+</body>
+</html>
